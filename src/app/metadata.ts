@@ -30,7 +30,7 @@ export const pages: readonly PageMetadata[] = [
     path: '/projects/release-log',
     title: 'Rolling Release — Luc Joosten',
     description:
-      'Rolling Release: a packaged TypeScript CLI for deterministic changelogs, reviewed release PRs and exact version tagging, with clear AI boundaries.',
+      'Rolling Release: one reviewed release PR for changelogs, version updates and exact-commit tagging in GitHub Actions.',
   },
   ...projectCaseStudies.map(({ project }) => ({
     path: `/projects/${project.slug}`,

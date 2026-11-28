@@ -44,7 +44,7 @@ const caseStudies = [
     path: '/projects/upkeep',
     title: 'Upkeep — Luc Joosten',
     heading: 'Upkeep',
-    section: 'Local dependency discovery',
+    section: 'Inventory what actually resolves',
   },
   {
     path: '/projects/lucjoosten-nl',
@@ -131,6 +131,7 @@ for (const route of routes) {
       for (const [name, url] of [
         ['Lint Gate', 'https://github.com/lhajoosten/lint-gate'],
         ['Rolling Release', 'https://github.com/lhajoosten/rolling-release'],
+        ['Upkeep', 'https://github.com/lhajoosten/upkeep-bot'],
         ['Azure AI Workbench', 'https://github.com/lhajoosten/azure-ai-workbench'],
         ['lucjoosten.nl', 'https://github.com/lhajoosten/lucjoosten.nl'],
       ] as const) {
@@ -152,14 +153,10 @@ for (const route of routes) {
         page.getByRole('article', { name: 'kube-lab' }).getByText(/incident resolution/),
       ).toBeVisible();
       const upkeep = page.getByRole('article', { name: 'Upkeep' });
-      await expect(
-        upkeep.getByText(/local, read-only Python dependency discovery/).last(),
-      ).toBeVisible();
-      await expect(upkeep.getByText(/Azure DevOps integration is planned/)).toBeVisible();
-      await expect(upkeep.getByRole('link')).toHaveCount(1);
+      await expect(upkeep.getByText(/Azure Repos publication is opt-in/)).toBeVisible();
       await expect(upkeep.getByRole('link', { name: 'Read the Upkeep case study' })).toBeVisible();
       await expect(page.getByText('Planning · documentation only')).toBeVisible();
-      await expect(page.getByText('Private · source unavailable')).toHaveCount(3);
+      await expect(page.getByText('Private · source unavailable')).toHaveCount(2);
       await expect(page.getByRole('article', { name: 'kube-lab' }).getByRole('link')).toHaveCount(
         1,
       );
@@ -167,6 +164,14 @@ for (const route of routes) {
         await page.getByRole('link', { name: `Read the ${study.heading} case study` }).click();
         await expect(page).toHaveTitle(study.title);
         await expect(page.getByRole('heading', { name: study.section })).toBeVisible();
+        if (study.path === '/projects/upkeep') {
+          await expect(
+            page.getByRole('link', { name: 'Read the reviewed README' }),
+          ).toHaveAttribute(
+            'href',
+            /github\.com\/lhajoosten\/upkeep-bot\/blob\/[a-f0-9]{40}\/README\.md$/,
+          );
+        }
         await page.getByRole('link', { name: 'Back to projects' }).first().click();
         await expect(page).toHaveURL(/\/projects$/);
       }
@@ -177,7 +182,9 @@ for (const route of routes) {
         'href',
         releaseLog.source.url,
       );
-      await expect(page.getByRole('link', { name: 'Run the published CLI' })).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'Read the container publication guide' }),
+      ).toBeVisible();
       await expect(page.getByRole('link', { name: 'Browse version tags on GitHub' })).toBeVisible();
       await expect(page.getByText(/Source-project tests were not executed/)).toBeVisible();
       await page.getByRole('link', { name: 'Back to projects' }).first().click();
@@ -220,10 +227,12 @@ test('project navigation supports keyboard focus, history, metadata and homepage
   await expect(page).toHaveTitle('Rolling Release — Luc Joosten');
   await page
     .getByRole('navigation', { name: 'Case study sections' })
-    .getByRole('link', { name: 'Where AI belongs' })
+    .getByRole('link', { name: 'How changelog text is generated' })
     .click();
   await expect(page).toHaveURL(/#ai-boundary$/);
-  await expect(page.getByRole('heading', { name: 'Where AI belongs' })).toBeInViewport();
+  await expect(
+    page.getByRole('heading', { name: 'How changelog text is generated' }),
+  ).toBeInViewport();
   if (testInfo.project.name === 'mobile')
     await page.getByRole('button', { name: 'Open menu' }).click();
   await navigation.getByRole('link', { name: 'Contact' }).click();
@@ -248,15 +257,21 @@ test('resolves the latest stable tag without changing the reviewed narrative', a
     'href',
     releaseLog.source.url,
   );
-  await expect(page.getByRole('link', { name: 'Run the published CLI' })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Read the container publication guide' }),
+  ).toBeVisible();
 });
 
 test('keeps usage links working when GitHub is rate limited', async ({ page }) => {
   await page.route(releaseLogRefsUrl, (route) => route.fulfill({ status: 403, json: {} }));
   await page.goto('/projects/release-log');
   await expect(page.getByRole('link', { name: 'Browse version tags on GitHub' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Run the published CLI' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Packaged for use' })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Read the container publication guide' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Source tags and container publication' }),
+  ).toBeVisible();
 });
 
 test('homepage and index share project cards and the homepage links to the Lint Gate study', async ({
