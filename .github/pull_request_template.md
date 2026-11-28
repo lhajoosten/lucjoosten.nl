@@ -1,24 +1,33 @@
 ## Summary
 
-Describe the change and its purpose. Use a scoped conventional PR title, such as
-`feat(projects): add a case study` or `fix(navigation): restore keyboard focus`.
-Authored commit messages must be unscoped conventional messages, such as
-`feat: add a case study`.
+<!-- Describe what changed and why. Include relevant context. -->
 
-## Verification
+## Changes
 
-List the exact commands run and actual results, including any limitations.
+<!-- List the significant changes. Focus on behaviour rather than individual files. -->
 
-## Release context
+-
 
-<!-- Replace the summary and impact. Use audience: internal for engineering-only
-changes. required_action is null unless readers must take a specific action;
-breaking changes require action text. Keep exactly one top-level block. -->
+## Validation
 
-```release-log
-version: 1
-audience: users
-summary: Describe what changed.
-impact: Describe its effect on the reader.
-required_action: null
-```
+<!-- Describe how the changes were verified. Include relevant tests, commands and results. -->
+
+-
+
+## Risks & Impact
+
+<!-- Describe breaking changes, architectural implications, migrations or potential regressions. Write "None" if not applicable. -->
+
+## Related Issues
+
+<!-- Reference related issues or work items. -->
+
+## Checklist
+
+- [ ] Changes are within the intended scope.
+- [ ] Implementation follows established architectural and coding conventions.
+- [ ] No unnecessary complexity, duplication or dependencies introduced.
+- [ ] Relevant tests have been added or updated.
+- [ ] Applicable quality checks pass.
+- [ ] Documentation has been updated where necessary.
+- [ ] Changes have been self-reviewed.
