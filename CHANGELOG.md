@@ -1,6 +1,25 @@
 # Changelog
 
-<!-- release-log:pending:v1 sha256:4b19f599c9e936354e451b2afe36fdcededb2543bc608b86f832b410b73cdc59 -->
+<!-- release-log:pending:v1 sha256:90ac6d88d30f1866af5113a2c6e726292b933410bcb461e2dfd9e7754357e258 -->
+
+## v0.2.0 (2026-11-28)
+
+### ✨ Features
+
+- Give every portfolio project its own illustration&#46; ([#38](https://github.com/lhajoosten/lucjoosten.nl/pull/38)) by [&#64;lhajoosten](https://github.com/lhajoosten)
+
+<details>
+<summary>🔧 Internal maintenance</summary>
+
+- Update the pull request template&#46; ([#39](https://github.com/lhajoosten/lucjoosten.nl/pull/39)) by [&#64;lhajoosten](https://github.com/lhajoosten)
+
+</details>
+
+<br>
+
+Full changelog: [v0&#46;1&#46;0&#8230;df9864358b4d752d6f332d0c28fd94c8649cf954](https://github.com/lhajoosten/lucjoosten.nl/compare/v0.1.0...df9864358b4d752d6f332d0c28fd94c8649cf954) (captured source).
+
+<!-- release-log:pending:end -->
 
 ## v0.1.0 (2026-11-22)
 
@@ -68,4 +87,3 @@ Initial release of the captured repository state.
 
 </details>
 
-<!-- release-log:pending:end -->
