@@ -6,7 +6,7 @@ export type Project = {
   detail: string;
   status: string;
   tags: readonly string[];
-  diagram: 'review' | 'cloud' | 'release';
+  diagram: 'release' | 'lint' | 'review' | 'workbench' | 'terminal' | 'cluster' | 'portfolio';
   repository: { visibility: 'public'; url: string } | { visibility: 'private' };
 };
 
@@ -34,7 +34,7 @@ export const projectCatalog = {
       'Lint Gate uses Tree-sitter to score callables in Rust, TypeScript, TSX and Python. Teams can report findings, enforce limits immediately or adopt a baseline for existing exceptions.',
     status: 'Implemented · CLI and GitHub Action',
     tags: ['Rust', 'Tree-sitter', 'GitHub Actions'],
-    diagram: 'review',
+    diagram: 'lint',
     repository: { visibility: 'public', url: 'https://github.com/lhajoosten/lint-gate' },
   },
   upkeep: {
@@ -58,7 +58,7 @@ export const projectCatalog = {
       'Currently documentation only: a project brief, learning roadmap and exercises. The study material supports AI-200 preparation through a planned document-processing backend on Azure. There is no application or deployed infrastructure yet.',
     status: 'Planning · documentation only',
     tags: ['Azure', 'AI engineering', 'Learning'],
-    diagram: 'cloud',
+    diagram: 'workbench',
     repository: { visibility: 'public', url: 'https://github.com/lhajoosten/azure-ai-workbench' },
   },
   reviewbot: {
@@ -71,7 +71,7 @@ export const projectCatalog = {
       'The terminal interface and dashboard are two ways into the review workflow. A public engineering overview is in preparation.',
     status: 'Private · overview pending',
     tags: ['Private project'],
-    diagram: 'review',
+    diagram: 'terminal',
     repository: { visibility: 'private' },
   },
   'kube-lab': {
@@ -83,7 +83,7 @@ export const projectCatalog = {
       'The intended workflow brings a dashboard and bot into incident resolution so operators can work through an incident in a lab setting.',
     status: 'Private · intended workflow',
     tags: ['Kubernetes', 'Incident response'],
-    diagram: 'cloud',
+    diagram: 'cluster',
     repository: { visibility: 'private' },
   },
   'lucjoosten-nl': {
@@ -95,7 +95,7 @@ export const projectCatalog = {
       'The build renders the homepage, About page, and project routes to HTML. React adds interactive navigation and theme controls in the browser.',
     status: 'Live · static site',
     tags: ['React', 'TypeScript', 'Vite'],
-    diagram: 'release',
+    diagram: 'portfolio',
     repository: { visibility: 'public', url: 'https://github.com/lhajoosten/lucjoosten.nl' },
   },
 } as const satisfies Record<string, Project>;
