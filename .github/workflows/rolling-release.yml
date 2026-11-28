@@ -35,7 +35,7 @@ jobs:
           "repositoryId": 1458711968,
           "releaseBranch": "main",
           "releasePolicy": "release-policy-v2",
-          "contextPolicy": "required",
+          "contextPolicy": "optional",
           "changelog": {
             "verbosity": "concise",
             "format": "compact"
