@@ -1,6 +1,26 @@
 # Changelog
 
-<!-- release-log:pending:v1 sha256:4b19f599c9e936354e451b2afe36fdcededb2543bc608b86f832b410b73cdc59 -->
+<!-- release-log:pending:v1 sha256:212eb9cb1b5456fa6801e54858ecbaeeaf1c9803e52a1efff22aac22b36291dd -->
+
+## v0.2.0 (2026-11-28)
+
+### ✨ Features
+
+- Expand the Upkeep&#44; Lint Gate&#44; and Rolling Release case studies&#46; ([#37](https://github.com/lhajoosten/lucjoosten.nl/pull/37)) by [&#64;lhajoosten](https://github.com/lhajoosten)
+- Give every portfolio project its own illustration&#46; ([#38](https://github.com/lhajoosten/lucjoosten.nl/pull/38)) by [&#64;lhajoosten](https://github.com/lhajoosten)
+
+<details>
+<summary>🔧 Internal maintenance</summary>
+
+- Update the pull request template&#46; ([#39](https://github.com/lhajoosten/lucjoosten.nl/pull/39)) by [&#64;lhajoosten](https://github.com/lhajoosten)
+
+</details>
+
+<br>
+
+Full changelog: [v0&#46;1&#46;0&#8230;a2fd89e29294d39a35cb3655e7d4ad64aa167bb0](https://github.com/lhajoosten/lucjoosten.nl/compare/v0.1.0...a2fd89e29294d39a35cb3655e7d4ad64aa167bb0) (captured source).
+
+<!-- release-log:pending:end -->
 
 ## v0.1.0 (2026-11-22)
 
@@ -68,4 +88,3 @@ Initial release of the captured repository state.
 
 </details>
 
-<!-- release-log:pending:end -->
