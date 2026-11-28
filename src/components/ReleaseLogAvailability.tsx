@@ -19,22 +19,25 @@ export function ReleaseLogAvailability() {
 
   return (
     <section aria-labelledby="get-cli-heading">
-      <h2 id="get-cli-heading">Get the CLI</h2>
-      <p>Follow the upstream instructions for the published container and its verified digest.</p>
+      <h2 id="get-cli-heading">Get the container</h2>
+      <p>
+        See the upstream workflow for how the Linux/amd64 image is published and check GHCR for
+        available versions.
+      </p>
       <a
         className="btn secondary"
-        href="https://github.com/lhajoosten/rolling-release/blob/main/README.md#run-the-published-cli"
+        href="https://github.com/lhajoosten/rolling-release/blob/main/docs/container-release.md"
         target="_blank"
         rel="noreferrer"
       >
-        Run the published CLI <span aria-hidden="true">↗</span>
+        Read the container publication guide <span aria-hidden="true">↗</span>
       </a>
       <p aria-live="polite" aria-atomic="true">
         {version ? (
           <>
             Latest stable tag:{' '}
             <a href={`https://github.com/lhajoosten/rolling-release/tree/${version}`}>{version}</a>.
-            Container availability is listed in the upstream instructions.
+            Container publication is a separate step.
           </>
         ) : (
           <a href="https://github.com/lhajoosten/rolling-release/tags">

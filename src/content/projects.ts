@@ -16,11 +16,10 @@ export const projectCatalog = {
     slug: 'release-log',
     title: 'Rolling Release',
     category: 'Developer tooling',
-    summary:
-      'A packaged TypeScript CLI for deterministic changelogs and reviewed release automation.',
+    summary: 'A GitHub Actions bot that turns merged PRs into one reviewed release proposal.',
     detail:
-      'Rolling Release captures Git/PR context, prepares a release PR and tags its reviewed merge. The project uses its own workflow and distributes a Linux/amd64 container. Deterministic changelogs work without AI; AI-written release notes remain planned.',
-    status: 'Available · actively developed',
+      'Rolling Release refreshes a single release PR with the next version, changelog, and package updates. Merging that PR approves tagging and publication from the exact release commit.',
+    status: 'Public · GitHub Actions release bot',
     tags: ['TypeScript', 'GitHub', 'Developer tooling'],
     diagram: 'release',
     repository: { visibility: 'public', url: 'https://github.com/lhajoosten/rolling-release' },
@@ -29,10 +28,11 @@ export const projectCatalog = {
     slug: 'lint-action',
     title: 'Lint Gate',
     category: 'Developer tooling',
-    summary: 'A Rust CLI and GitHub Action that check cyclomatic complexity across four languages.',
+    summary:
+      'A Rust CLI and GitHub Action for measuring source complexity and catching regressions in review.',
     detail:
-      'Lint Gate uses Tree-sitter to score callables in Rust, TypeScript, TSX and Python. Teams can report findings, enforce limits immediately or adopt a baseline for existing exceptions.',
-    status: 'Implemented · CLI and GitHub Action',
+      'Lint Gate scores complexity across four languages, adds optional source checks, and compares findings against the PR base. Teams can start with reports and adopt enforcement with a reviewed baseline.',
+    status: 'Public · CLI and GitHub Action',
     tags: ['Rust', 'Tree-sitter', 'GitHub Actions'],
     diagram: 'lint',
     repository: { visibility: 'public', url: 'https://github.com/lhajoosten/lint-gate' },
@@ -41,13 +41,14 @@ export const projectCatalog = {
     slug: 'upkeep',
     title: 'Upkeep',
     category: 'Developer tooling',
-    summary: 'A Rust dependency management bot with local, read-only Python dependency discovery.',
+    summary:
+      'A Rust dependency bot that inventories Python and npm packages and prepares reviewable updates.',
     detail:
-      'Upkeep is being built for Azure DevOps repositories and pipelines. Its aim is secure, configurable dependency updates with explicit policies and predictable execution. The current release provides local, read-only Python dependency discovery. Azure DevOps integration is planned.',
-    status: 'Private · local discovery available',
-    tags: ['Rust', 'Python dependencies', 'Azure DevOps planned'],
+      'Upkeep reads supported lockfiles, evaluates update candidates against repository policy, and prepares verified patches. Azure Repos publication is opt-in. GitHub and GitLab.com support opt-in draft delivery.',
+    status: 'Public · inventory and update delivery',
+    tags: ['Rust', 'Dependency management', 'Azure DevOps'],
     diagram: 'review',
-    repository: { visibility: 'private' },
+    repository: { visibility: 'public', url: 'https://github.com/lhajoosten/upkeep-bot' },
   },
   'azure-ai-workbench': {
     slug: 'azure-ai-workbench',

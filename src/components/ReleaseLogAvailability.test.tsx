@@ -9,9 +9,11 @@ test('keeps usage instructions available and resolves a new tag on a later visit
     .mockResolvedValueOnce(new Response(JSON.stringify([{ ref: 'refs/tags/v0.3.0' }])));
   vi.stubGlobal('fetch', fetchMock);
   const firstVisit = render(<ReleaseLogAvailability />);
-  expect(screen.getByRole('link', { name: 'Run the published CLI' })).toHaveAttribute(
+  expect(
+    screen.getByRole('link', { name: 'Read the container publication guide' }),
+  ).toHaveAttribute(
     'href',
-    'https://github.com/lhajoosten/rolling-release/blob/main/README.md#run-the-published-cli',
+    'https://github.com/lhajoosten/rolling-release/blob/main/docs/container-release.md',
   );
   expect(await screen.findByRole('link', { name: 'v0.2.1' })).toHaveAttribute(
     'href',
@@ -39,7 +41,9 @@ test('aborts a stalled lookup after five seconds and retains the fallback', asyn
     await act(() => vi.advanceTimersByTimeAsync(5000));
     expect(signal?.aborted).toBe(true);
     expect(screen.getByRole('link', { name: 'Browse version tags on GitHub' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Run the published CLI' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Read the container publication guide' }),
+    ).toBeInTheDocument();
   } finally {
     vi.useRealTimers();
   }

@@ -44,15 +44,13 @@ test('projects retain reviewed status and expose case studies and public reposit
   );
   expect(screen.getAllByRole('article')).toHaveLength(7);
   expect(screen.getByRole('heading', { name: 'Upkeep' })).toBeInTheDocument();
-  expect(screen.getByText('Private · local discovery available')).toBeInTheDocument();
-  expect(
-    screen.getByText(/The current release provides local, read-only Python/),
-  ).toBeInTheDocument();
-  expect(
-    screen.queryByRole('link', { name: 'View the Upkeep repository' }),
-  ).not.toBeInTheDocument();
+  expect(screen.getByText('Public · inventory and update delivery')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'View the Upkeep repository' })).toHaveAttribute(
+    'href',
+    'https://github.com/lhajoosten/upkeep-bot',
+  );
   expect(screen.getByText('Planning · documentation only')).toBeInTheDocument();
-  expect(screen.getAllByText('Private · source unavailable')).toHaveLength(3);
+  expect(screen.getAllByText('Private · source unavailable')).toHaveLength(2);
   expect(screen.getByRole('link', { name: 'Read the Rolling Release case study' })).toHaveAttribute(
     'href',
     '/projects/release-log',

@@ -14,53 +14,67 @@ const studies = {
         id: 'scoring',
         title: 'One scoring engine for local runs and CI',
         paragraphs: [
-          'Cyclomatic complexity measures decision paths within a callable. Lint Gate parses Rust, TypeScript, TSX and Python with bundled Tree-sitter grammars. Language-specific adapters identify callables and decision points, while a shared analyzer applies the scoring rules. The local CLI and composite GitHub Action use that same engine.',
-          'A repository policy sets limits by language and selects paths with include and exclude globs. Scores equal to the configured limit pass. Findings identify the callable, its location, score, limit and disposition so a reviewer can find the code that triggered the check.',
+          'The Rust CLI and GitHub Action share a Tree-sitter scanner. Cyclomatic complexity counts decision paths in Rust, TypeScript, TSX and Python callables. TypeScript and TSX also get cognitive complexity scoring, which accounts for how control flow is structured.',
+          'Repositories can opt into source duplication checks for TypeScript and TSX and exception-handling checks for TypeScript, TSX and Python. The latter flag empty handlers or control transfers that leave a finally block. Each rule has its own identifier and can be configured to warn or enforce where enabled.',
         ],
       },
       {
         id: 'baseline',
         title: 'Adopt the gate in stages',
         paragraphs: [
-          'Report-only mode gives a team a first look at existing findings. Strict mode blocks over-limit callables. Baseline mode preserves reviewed exceptions as long as each callable still has a unique, stable identity and its score stays at or below the recorded value.',
-          'For example, if a TypeScript function scores 24 against a limit of 20, a reviewed baseline can let that function pass at 24. Increasing it to 25 blocks the run. The identity includes the file path and qualified callable name, so inserting lines above the function leaves the exception intact.',
+          'Report-only mode surfaces existing findings. Strict mode blocks enforcement-level findings. Baseline mode allows reviewed exceptions for uniquely identifiable callables while their scores stay at or below the recorded values.',
+          'Suppose a TypeScript function scores 24 against a limit of 20. A reviewed baseline can accept that function at 24, while an increase to 25 blocks the run. Inserting lines above it preserves its identity. Moving it to another file or introducing an ambiguous name can invalidate the exception.',
+          'As the code improves, baseline-review can produce a JSON Patch that tightens eligible exceptions. Maintainers review and apply the patch explicitly.',
         ],
       },
       {
         id: 'ci',
-        title: 'Keep policy and findings reviewable',
+        title: 'Compare a pull request against trusted policy',
         paragraphs: [
-          'In a pull request, the Action takes its policy and baseline from the base commit by default and analyzes the checked-out candidate. Policy changes can be validated separately. The Action posts a job summary and up to ten GitHub annotations, with a fuller JSON report for automation.',
-          'The Action targets GitHub-hosted Ubuntu 24.04 x64 initially and builds the analyzer with Cargo. A run reports blocking findings separately from analysis failures such as invalid policy or parse errors.',
+          'The reusable GitHub workflow checks out the candidate and reads the policy and baseline from the PR base. This keeps the review policy stable while someone is changing the code it evaluates. Local comparison can scan the same two trees with that same policy.',
+          'The summary puts new and worsened findings first and shows both locations for duplication findings. The JSON report records coverage and diagnostics, and the CLI distinguishes blocking findings from analysis failures with separate exit codes. The public README documents this workflow and its rule coverage.',
         ],
       },
     ],
     source: {
-      url: 'https://github.com/lhajoosten/lint-gate/blob/a0be508341f2ac8001143cd13e729ae8579b0b1c/README.md',
-      revision: 'a0be508341f2ac8001143cd13e729ae8579b0b1c',
-      reviewed: '2026-11-21',
+      url: 'https://github.com/lhajoosten/lint-gate/blob/d91ce19f61d6888c80631887280ce99989f86f8d/README.md',
+      revision: 'd91ce19f61d6888c80631887280ce99989f86f8d',
+      reviewed: '2026-11-28',
     },
   },
   upkeep: {
-    subtitle: 'Dependency automation starts with an inventory.',
+    subtitle: 'Trace a dependency update from its lockfile to its review.',
     sections: [
       {
         id: 'local-discovery',
-        title: 'Local dependency discovery',
+        title: 'Inventory what actually resolves',
         paragraphs: [
-          'Before a dependency bot can propose an update, it needs to know what the project depends on. Upkeep’s current Rust implementation handles this first step for Python dependencies. It runs locally and reads project dependencies without applying changes.',
-          'This gives the discovery step a purpose on its own. A developer can inspect what Upkeep finds before adopting any workflow that changes dependencies.',
+          'A declared range and the version installed from a lockfile answer different questions. Upkeep pairs static Python and npm declarations with resolutions from supported lockfiles. The inventory records which projects it could cover and explains gaps such as missing, stale or unsupported lockfiles.',
+          'Discovery and inventory run locally. Resolution inventory supports adjacent npm package-lock v2 and v3 files and single-project uv lockfiles. The scanner also reports unsupported declarations such as npm workspace protocols and dynamic Python inputs.',
+        ],
+      },
+      {
+        id: 'planning',
+        title: 'Plan with policy and replayable inputs',
+        paragraphs: [
+          'The planner uses registry metadata, verified lockfile baselines and repository policy to propose updates. For example, a newer npm version that still satisfies a declared range can produce a lockfile-only candidate. Changing an exact pin calls for both a manifest edit and a lockfile edit.',
+          'A saved registry response and a fixed evaluation time let the planner reconstruct a preview offline. Upkeep can also take a completed Trivy report, match findings to the inventory and use that evidence in planning. Preparation turns an individual proposal into a verified local Git patch.',
         ],
       },
       {
         id: 'integration',
-        title: 'Azure DevOps plans',
+        title: 'Move from a verified patch to a review',
         paragraphs: [
-          'The planned integration brings dependency updates to Azure DevOps repositories and pipelines. Configuration would define which updates to consider, with explicit policies and predictable execution as design goals.',
-          'Local discovery is the available capability. Update automation and Azure DevOps integration remain planned.',
+          'The Azure Pipelines monitoring job runs in report-only mode by default and retains a summary with the source revision. An opted-in Azure Repos target can publish verified updates through a federated pipeline connection, with publication policy scoped to selected ecosystems or update groups.',
+          'GitHub and GitLab.com support explicitly authorized draft PR or merge request creation from verified updates. These are create-only integrations. The reviewer still decides whether the proposed dependency change should land.',
         ],
       },
     ],
+    source: {
+      url: 'https://github.com/lhajoosten/upkeep-bot/blob/8aba6dc045581a08ccff51ab66fa9496dbf60864/README.md',
+      revision: '8aba6dc045581a08ccff51ab66fa9496dbf60864',
+      reviewed: '2026-11-28',
+    },
   },
   'azure-ai-workbench': {
     subtitle: 'Learn Azure AI by planning a document-processing backend.',
